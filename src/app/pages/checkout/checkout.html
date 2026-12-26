@@ -1,0 +1,89 @@
+
+<section class="section-container">
+  <div class="page-heading">
+    <h1>{{ lang.getText('Checkout', 'إتمام الطلب') }}</h1>
+  </div>
+
+  @if (cart.items.length > 0) {
+    <form class="checkout-layout" (ngSubmit)="placeOrder()">
+
+      <div class="checkout-form">
+        <h2>{{ lang.getText('Delivery Information', 'بيانات التوصيل') }}</h2>
+
+        <label>{{ lang.getText('Full Name', 'الاسم بالكامل') }}</label>
+        <input name="name" [(ngModel)]="name" required
+          placeholder="Your full name">
+
+        <label>{{ lang.getText('Phone Number', 'رقم الهاتف') }}</label>
+        <input name="phone" [(ngModel)]="phone" required
+          type="tel" inputmode="numeric" placeholder="01XXXXXXXXX">
+
+        <label>{{ lang.getText('Email', 'البريد الإلكتروني') }}</label>
+        <input name="email" [(ngModel)]="email"
+          type="email" placeholder="example@email.com">
+
+        <label>{{ lang.getText('Governorate', 'المحافظة') }}</label>
+        <select name="governorate" [(ngModel)]="governorate" required>
+          <option value="">{{ lang.getText('Select Governorate', 'اختر المحافظة') }}</option>
+          @for (gov of governorates; track gov) {
+            <option [value]="gov">{{ gov }}</option>
+          }
+        </select>
+
+        <label>{{ lang.getText('Full Address', 'العنوان بالتفصيل') }}</label>
+        <textarea name="address" [(ngModel)]="address"
+          required placeholder="Street, building, apartment..."></textarea>
+
+        <h2>{{ lang.getText('Payment Method', 'طريقة الدفع') }}</h2>
+
+        <label class="payment-option">
+          <input type="radio" name="payment" value="cash"
+            [(ngModel)]="payment">
+          {{ lang.getText('Cash on Delivery', 'الدفع عند الاستلام') }}
+        </label>
+
+        <label class="payment-option">
+          <input type="radio" name="payment" value="card"
+            [(ngModel)]="payment">
+          {{ lang.getText('Bank Card (Demo only)', 'بطاقة بنكية (تجريبي فقط)') }}
+        </label>
+
+  @if (submitted && (
+    !name.trim() ||
+    !phoneValid ||
+    !governorate ||
+    !address.trim()
+  )) {
+    <p class="error-message">
+      {{ lang.getText('Please complete all required fields and enter a valid Egyptian mobile number.', 'يرجى استكمال البيانات وإدخال رقم هاتف مصري صحيح.') }}
+  </p>
+}
+
+        <button class="primary-btn full-btn" type="submit">
+          {{ lang.getText('Place Order', 'تأكيد الطلب') }}
+        </button>
+      </div>
+
+      <aside class="summary-card">
+        <h2>{{ lang.getText('Your Order', 'طلبك') }}</h2>
+
+        @for (item of cart.items; track item.product.id) {
+          <div class="summary-row">
+            <span>{{ item.product.name }} × {{ item.quantity }}</span>
+            <strong>{{ item.product.price * item.quantity | number }} EGP</strong>
+          </div>
+        }
+
+        <hr>
+
+        <div class="summary-row total-row">
+          <strong>{{ lang.getText('Total', 'الإجمالي') }}</strong>
+          <strong>{{ cart.total | number }} EGP</strong>
+        </div>
+      </aside>
+    </form>
+  } @else {
+    <p>{{ lang.getText('Your cart is empty.', 'سلة التسوق فارغة.') }}</p>
+    <a routerLink="/products" class="primary-btn">Shop Now</a>
+  }
+</section>

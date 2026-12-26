@@ -1,0 +1,27 @@
+
+<section class="section-container">
+  <div class="page-heading">
+    <h1>{{ lang.getText('My Account', 'حسابي') }}</h1>
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-avatar">👤</div>
+
+    <h2>{{ lang.getText('Welcome to MasrMarket', 'مرحباً بك في مصر ماركت') }}</h2>
+
+    <p>
+      {{ lang.getText(
+        'Sign in to manage your account and orders.',
+        'سجل الدخول لإدارة حسابك وطلباتك.'
+      ) }}
+    </p>
+
+    <a routerLink="/login" class="primary-btn">
+      {{ lang.getText('Sign In', 'تسجيل الدخول') }}
+    </a>
+
+    <a routerLink="/cart" class="secondary-btn">
+      {{ lang.getText('View Shopping Cart', 'عرض سلة التسوق') }}
+    </a>
+  </div>
+</section>

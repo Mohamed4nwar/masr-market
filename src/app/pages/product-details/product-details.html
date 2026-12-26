@@ -1,0 +1,44 @@
+
+<section class="section-container">
+  @if (product; as p) {
+    <div class="details-layout">
+      <div class="details-image">
+        <img [src]="p.image" [alt]="p.name">
+      </div>
+
+      <div class="details-info">
+        <span class="eyebrow">
+          {{ lang.getText(p.category, p.categoryAr) }}
+        </span>
+
+        <h1>{{ lang.getText(p.name, p.nameAr) }}</h1>
+
+        <div class="rating">★ {{ p.rating }} / 5</div>
+
+        <h2 class="price">{{ p.price | number }} EGP</h2>
+
+        <p>
+          {{ lang.getText(p.description, p.descriptionAr) }}
+        </p>
+
+        <button class="primary-btn" (click)="addToCart()">
+          {{ lang.getText('Add to Cart', 'أضف إلى السلة') }}
+        </button>
+
+        <a routerLink="/cart" class="secondary-btn">
+          {{ lang.getText('View Cart', 'عرض السلة') }}
+        </a>
+
+        <div class="delivery-info">
+          🚚 {{ lang.getText(
+            'Delivery available across Egypt',
+            'التوصيل متاح في جميع أنحاء مصر'
+          ) }}
+        </div>
+      </div>
+    </div>
+  } @else {
+    <h2>{{ lang.getText('Product not found', 'المنتج غير موجود') }}</h2>
+    <a routerLink="/products">Back to products</a>
+  }
+</section>

@@ -1,0 +1,31 @@
+
+<footer class="footer">
+  <div class="footer-container">
+    <div>
+      <h2 class="footer-logo">MasrMarket.</h2>
+      <p>
+        {{ lang.getText(
+          'Your favorite marketplace in Egypt.',
+          'متجرك المفضل في مصر.'
+        ) }}
+      </p>
+    </div>
+
+    <div>
+      <h3>{{ lang.getText('Quick Links', 'روابط سريعة') }}</h3>
+      <a routerLink="/">Home</a>
+      <a routerLink="/products">Products</a>
+      <a routerLink="/cart">Shopping Cart</a>
+    </div>
+
+    <div>
+      <h3>{{ lang.getText('Customer Service', 'خدمة العملاء') }}</h3>
+      <p>Support: support@masrmarket.example</p>
+      <p>Egypt</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © {{ year }} MasrMarket. All rights reserved.
+  </div>
+</footer>

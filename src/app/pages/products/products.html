@@ -1,0 +1,51 @@
+
+<section class="section-container">
+  <div class="page-heading">
+    <span class="eyebrow">MASRMARKET COLLECTION</span>
+    <h1>{{ lang.getText('All Products', 'كل المنتجات') }}</h1>
+    <p>{{ lang.getText('Discover our collection.', 'اكتشف مجموعتنا.') }}</p>
+  </div>
+
+  <input
+    class="filter-search"
+    type="search"
+    [placeholder]="lang.getText('Search products...', 'ابحث عن المنتجات...')"
+    [(value)]="searchTerm"
+    (input)="filterProducts()"
+  />
+
+  <div class="category-filters">
+    <button (click)="setCategory('All')">All</button>
+    <button (click)="setCategory('Electronics')">Electronics</button>
+    <button (click)="setCategory('Fashion')">Fashion</button>
+    <button (click)="setCategory('Home')">Home</button>
+  </div>
+
+  <div class="product-grid">
+    @for (product of filteredProducts; track product.id) {
+      <article class="product-card">
+        <a [routerLink]="['/product', product.id]">
+          <div class="product-image">
+            <img [src]="product.image" [alt]="product.name" loading="lazy">
+          </div>
+        </a>
+
+        <div class="product-info">
+          <span class="product-category">
+            {{ lang.getText(product.category, product.categoryAr) }}
+          </span>
+
+          <h3>{{ lang.getText(product.name, product.nameAr) }}</h3>
+          <div class="rating">★ {{ product.rating }}</div>
+          <div class="price">{{ product.price | number }} EGP</div>
+
+          <button class="add-button" (click)="addToCart(product)">
+            {{ lang.getText('Add to Cart', 'أضف إلى السلة') }}
+          </button>
+        </div>
+      </article>
+    } @empty {
+      <p>{{ lang.getText('No products found.', 'لا توجد منتجات.') }}</p>
+    }
+  </div>
+</section>

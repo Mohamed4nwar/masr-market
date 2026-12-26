@@ -1,0 +1,51 @@
+
+<section class="auth-container">
+  <div class="auth-card">
+    <h1>
+      {{ isRegister
+        ? lang.getText('Create Account', 'إنشاء حساب')
+        : lang.getText('Welcome Back', 'مرحباً بعودتك') }}
+    </h1>
+
+    <p>
+      {{ lang.getText(
+        'Sign in to your MasrMarket account.',
+        'سجل الدخول إلى حسابك في مصر ماركت.'
+      ) }}
+    </p>
+
+    <form (ngSubmit)="submit()">
+      <label>{{ lang.getText('Email Address', 'البريد الإلكتروني') }}</label>
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        required
+        placeholder="example@email.com">
+
+      <label>{{ lang.getText('Password', 'كلمة المرور') }}</label>
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        required
+        minlength="6"
+        placeholder="********">
+
+      <button type="submit" class="primary-btn full-btn">
+        {{ lang.getText('Continue', 'متابعة') }}
+      </button>
+    </form>
+
+    <button class="text-btn" (click)="isRegister = !isRegister">
+      {{ lang.getText(
+        'New here? Create an account',
+        'ليس لديك حساب؟ أنشئ حساباً'
+      ) }}
+    </button>
+
+    <a routerLink="/" class="continue-link">
+      {{ lang.getText('Back to Store', 'العودة للمتجر') }}
+    </a>
+  </div>
+</section>

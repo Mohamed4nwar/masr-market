@@ -1,0 +1,79 @@
+
+<section class="section-container">
+  <div class="page-heading">
+    <h1>{{ lang.getText('Shopping Cart', 'سلة التسوق') }}</h1>
+  </div>
+
+  @if (cart.items.length > 0) {
+    <div class="cart-layout">
+      <div class="cart-items">
+        @for (item of cart.items; track item.product.id) {
+          <article class="cart-item">
+            <img [src]="item.product.image" [alt]="item.product.name">
+
+            <div class="cart-item-info">
+              <h3>
+                {{ lang.getText(item.product.name, item.product.nameAr) }}
+              </h3>
+
+              <p>{{ item.product.price | number }} EGP</p>
+
+              <div class="quantity">
+                <button (click)="cart.decrease(item.product.id)">−</button>
+                <span>{{ item.quantity }}</span>
+                <button (click)="cart.increase(item.product.id)">+</button>
+              </div>
+
+              <button
+                class="remove-btn"
+                (click)="cart.remove(item.product.id)">
+                {{ lang.getText('Remove', 'حذف') }}
+              </button>
+            </div>
+
+            <strong>
+              {{ item.product.price * item.quantity | number }} EGP
+            </strong>
+          </article>
+        }
+      </div>
+
+      <aside class="summary-card">
+        <h2>{{ lang.getText('Order Summary', 'ملخص الطلب') }}</h2>
+
+        <div class="summary-row">
+          <span>{{ lang.getText('Subtotal', 'المجموع') }}</span>
+          <strong>{{ cart.total | number }} EGP</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>{{ lang.getText('Delivery', 'التوصيل') }}</span>
+          <strong>{{ lang.getText('Calculated later', 'يحدد لاحقاً') }}</strong>
+        </div>
+
+        <hr>
+
+        <div class="summary-row total-row">
+          <strong>{{ lang.getText('Total', 'الإجمالي') }}</strong>
+          <strong>{{ cart.total | number }} EGP</strong>
+        </div>
+
+        <a routerLink="/checkout" class="primary-btn full-btn">
+          {{ lang.getText('Proceed to Checkout', 'إتمام الشراء') }}
+        </a>
+
+        <a routerLink="/products" class="continue-link">
+          {{ lang.getText('Continue Shopping', 'متابعة التسوق') }}
+        </a>
+      </aside>
+    </div>
+  } @else {
+    <div class="empty-state">
+      <span>🛒</span>
+      <h2>{{ lang.getText('Your cart is empty', 'سلة التسوق فارغة') }}</h2>
+      <a routerLink="/products" class="primary-btn">
+        {{ lang.getText('Start Shopping', 'ابدأ التسوق') }}
+      </a>
+    </div>
+  }
+</section>

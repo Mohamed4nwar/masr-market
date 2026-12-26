@@ -1,0 +1,51 @@
+
+<header class="site-header">
+  <div class="top-bar">
+    <div class="header-inner">
+      <a routerLink="/" class="logo">
+        <span>Masr</span>Market<span class="logo-dot">.</span>
+      </a>
+
+      <div class="search-box">
+        <input
+          type="search"
+          [placeholder]="lang.getText('Search products...', 'ابحث عن المنتجات...')"
+          routerLink="/products"
+        />
+        <a routerLink="/products" class="search-button">⌕</a>
+      </div>
+
+      <div class="header-actions">
+        <button class="language-btn" (click)="lang.toggle()">
+          {{ lang.isArabic ? 'English' : 'العربية' }}
+        </button>
+
+        <a routerLink="/login" class="header-link">
+          ♙ <span>{{ lang.getText('Account', 'حسابي') }}</span>
+        </a>
+
+        <a routerLink="/cart" class="cart-link">
+          🛒
+          <span>{{ lang.getText('Cart', 'السلة') }}</span>
+          <b class="cart-count">{{ cart.count }}</b>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav-bar">
+    <div class="header-inner nav-inner">
+      <a routerLink="/">{{ lang.getText('Home', 'الرئيسية') }}</a>
+      <a routerLink="/products">{{ lang.getText('All Products', 'كل المنتجات') }}</a>
+      <a routerLink="/products" [queryParams]="{category:'Electronics'}">
+        {{ lang.getText('Electronics', 'إلكترونيات') }}
+      </a>
+      <a routerLink="/products" [queryParams]="{category:'Fashion'}">
+        {{ lang.getText('Fashion', 'أزياء') }}
+      </a>
+      <a routerLink="/products" [queryParams]="{category:'Home'}">
+        {{ lang.getText('Home & Living', 'المنزل والمعيشة') }}
+      </a>
+    </div>
+  </nav>
+</header>

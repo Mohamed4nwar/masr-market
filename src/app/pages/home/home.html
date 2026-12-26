@@ -1,0 +1,113 @@
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">
+      {{ lang.getText('WELCOME TO MASRMARKET', 'أهلاً بك في مصر ماركت') }}
+    </span>
+
+    <h1>
+      {{ lang.getText(
+        'Everything You Need, All in One Place.',
+        'كل ما تحتاجه، في مكان واحد.'
+      ) }}
+    </h1>
+
+    <p>
+      {{ lang.getText(
+        'Discover amazing products at great prices across Egypt.',
+        'اكتشف منتجات رائعة بأفضل الأسعار في جميع أنحاء مصر.'
+      ) }}
+    </p>
+
+    <a routerLink="/products" class="primary-btn">
+      {{ lang.getText('Shop Now', 'تسوق الآن') }} →
+    </a>
+  </div>
+
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=1000"
+      alt="Shopping"
+    />
+  </div>
+</section>
+
+<section class="section-container">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">EXPLORE</span>
+      <h2>{{ lang.getText('Shop by Category', 'تسوق حسب الفئة') }}</h2>
+    </div>
+  </div>
+
+  <div class="category-grid">
+    <a routerLink="/products" [queryParams]="{category:'Electronics'}" class="category-card">
+      <span>📱</span>
+      <h3>{{ lang.getText('Electronics', 'إلكترونيات') }}</h3>
+    </a>
+
+    <a routerLink="/products" [queryParams]="{category:'Fashion'}" class="category-card">
+      <span>👟</span>
+      <h3>{{ lang.getText('Fashion', 'أزياء') }}</h3>
+    </a>
+
+    <a routerLink="/products" [queryParams]="{category:'Home'}" class="category-card">
+      <span>🏠</span>
+      <h3>{{ lang.getText('Home & Living', 'المنزل والمعيشة') }}</h3>
+    </a>
+
+    <a routerLink="/products" class="category-card">
+      <span>🎁</span>
+      <h3>{{ lang.getText('All Categories', 'كل الفئات') }}</h3>
+    </a>
+  </div>
+</section>
+
+<section class="section-container">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">OUR SELECTION</span>
+      <h2>{{ lang.getText('Featured Products', 'منتجات مميزة') }}</h2>
+    </div>
+
+    <a routerLink="/products" class="view-all">
+      {{ lang.getText('View All →', 'عرض الكل ←') }}
+    </a>
+  </div>
+
+  <div class="product-grid">
+    @for (product of featured; track product.id) {
+      <article class="product-card">
+        <a [routerLink]="['/product', product.id]">
+          <div class="product-image">
+            <img [src]="product.image" [alt]="product.name" loading="lazy">
+          </div>
+        </a>
+
+        <div class="product-info">
+          <span class="product-category">
+            {{ lang.getText(product.category, product.categoryAr) }}
+          </span>
+
+          <h3>
+            {{ lang.getText(product.name, product.nameAr) }}
+          </h3>
+
+          <div class="rating">★ {{ product.rating }}</div>
+
+          <div class="price">
+            {{ formatPrice(product.price) }}
+          </div>
+
+          @if (product.oldPrice) {
+            <del>{{ formatPrice(product.oldPrice) }}</del>
+          }
+
+          <button class="add-button" (click)="addToCart(product.id)">
+            + {{ lang.getText('Add to Cart', 'أضف إلى السلة') }}
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+</section>
